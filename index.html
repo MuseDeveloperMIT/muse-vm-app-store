@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loja da VM — apps para a VM do Muse</title>
+<meta name="description" content="Agregador de projetos do GitHub para instalar dentro da VM do Muse, com nível de risco, instalação e procura de atualizações.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <h1>🛍️ Loja da VM</h1>
+    <p class="sub">Um app que roda <strong>dentro da VM do Muse</strong>: daqui você descobre projetos do GitHub e instala/atualiza cada um na própria VM. Instalar é por sua conta e risco — cada projeto mostra o nível de risco estimado por varredura leve de metadados públicos.</p>
+    <div class="busca">
+      <input id="q" type="search" placeholder="Buscar projeto, categoria, linguagem…" aria-label="Buscar">
+      <select id="ordem" aria-label="Ordenar">
+        <option value="estrelas">Mais estrelas</option>
+        <option value="recentes">Atualizados há pouco</option>
+        <option value="nome">Nome</option>
+        <option value="risco">Menor risco</option>
+      </select>
+    </div>
+    <nav id="categorias" aria-label="Categorias"></nav>
+    <p class="meta" id="meta"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="atualizacoes" class="painel">
+    <h2>🔄 Atualizações</h2>
+    <p>Procure atualizações do que já está instalado na sua VM e do sistema operacional.</p>
+    <div class="linha">
+      <button id="btn-updates" class="primario">Procurar atualizações</button>
+      <span id="updates-status" role="status"></span>
+    </div>
+    <ul id="updates-lista"></ul>
+    <details>
+      <summary>Sistema operacional da VM</summary>
+      <p>Registre a versão atual do sistema da sua VM (veja com <code>cat /etc/os-release</code>) e confira atualizações com o gerenciador de pacotes dela:</p>
+      <div class="linha">
+        <input id="so-versao" placeholder="Ex.: Debian 12 / Ubuntu 24.04" aria-label="Versão do sistema">
+        <button id="btn-so">Salvar</button>
+        <button id="btn-so-cmd">Copiar comando de atualização</button>
+      </div>
+      <p class="meta">Comando copiado: <code>sudo apt update &amp;&amp; sudo apt list --upgradable</code> — revise a lista antes de aplicar com <code>sudo apt upgrade</code>.</p>
+    </details>
+  </section>
+
+  <section class="painel">
+    <h2>➕ Adicionar projeto do GitHub</h2>
+    <div class="linha">
+      <input id="novo-repo" placeholder="https://github.com/dono/projeto" aria-label="URL do repositório">
+      <button id="btn-add" class="primario">Adicionar à loja</button>
+      <span id="add-status" role="status"></span>
+    </div>
+  </section>
+
+  <section id="grade" class="grade" aria-live="polite"></section>
+  <p id="vazio" class="meta" hidden>Nenhum projeto encontrado para essa busca.</p>
+
+  <section class="painel" id="guia">
+    <h2>🧭 Criar a VM e deixá-la operacional</h2>
+    <ol>
+      <li><strong>Crie a VM no Muse</strong> e peça um espaço para acessá-la como um computador: área de trabalho, terminal, arquivos, navegador interno e monitor de recursos reais (CPU, memória, disco).</li>
+      <li><strong>Mostre só o que é real:</strong> números medidos da máquina, nada de opção falsa. Se algo é bloqueado pela plataforma, a tela diz isso.</li>
+      <li><strong>Instale esta loja dentro da VM</strong> (clone este repositório e sirva a pasta, ou abra o <code>index.html</code> no navegador interno) — é dela que os outros projetos são instalados e atualizados.</li>
+      <li><strong>Agentes locais (opcional):</strong> um modelo leve por agente, memória separada por agente e memória coletiva da equipe, com trava de memória para nunca travar a máquina.</li>
+      <li><strong>Rotina:</strong> catálogo se atualiza sozinho todo dia; você só procura atualizações dos instalados e do sistema quando quiser.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="wrap meta">
+  <p>Loja da VM — projeto público, sem ligação com sites de notícias. Catálogo gerado por varredura leve da API pública do GitHub e atualizado automaticamente. Instale por sua conta e risco; confira sempre a origem e a licença de cada projeto.</p>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

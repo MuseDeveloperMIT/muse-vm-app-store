@@ -1,0 +1,30 @@
+:root{--bg:#0f1419;--card:#1a222c;--txt:#e8eef4;--mut:#9fb0c0;--acc:#35c759;--line:#2a3644;--alto:#ff5a4e;--medio:#ffb340;--baixo:#35c759}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.topo{background:linear-gradient(160deg,#123524,#0f1419 70%);padding:36px 0 20px;border-bottom:1px solid var(--line)}
+h1{margin:0 0 8px;font-size:2rem}.sub{color:var(--mut);max-width:760px}
+.busca{display:flex;gap:10px;margin:18px 0 12px;flex-wrap:wrap}
+input,select{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 14px;font-size:1rem}
+.busca input{flex:1;min-width:220px}
+#categorias{display:flex;gap:8px;flex-wrap:wrap}
+#categorias button{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:6px 14px;cursor:pointer}
+#categorias button.ativa{background:var(--acc);color:#06250f;border-color:var(--acc);font-weight:700}
+.meta{color:var(--mut);font-size:.9rem}
+.painel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:20px 0}
+.painel h2{margin-top:0}.linha{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.linha input{flex:1;min-width:200px}
+button{background:#243140;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 16px;cursor:pointer;font-size:.95rem}
+button:hover{border-color:var(--acc)}button.primario{background:var(--acc);color:#06250f;font-weight:700;border-color:var(--acc)}
+code{background:#0b0f14;padding:2px 6px;border-radius:6px;font-size:.88em}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:1.1rem}.card h3 a{color:var(--txt);text-decoration:none}.card h3 a:hover{color:var(--acc)}
+.card .repo{color:var(--mut);font-size:.85rem}.card p{margin:0;color:var(--mut);flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap;font-size:.8rem}
+.tag{border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--mut)}
+.risco-alto{color:var(--alto);border-color:var(--alto)}.risco-medio{color:var(--medio);border-color:var(--medio)}.risco-baixo{color:var(--baixo);border-color:var(--baixo)}
+.card .acoes{display:flex;gap:8px;flex-wrap:wrap}
+.instalado{color:var(--acc);font-weight:700}
+footer{padding:24px 16px 40px}
+#updates-lista li{margin:6px 0}
+@media(max-width:560px){h1{font-size:1.6rem}.grade{grid-template-columns:1fr}}
