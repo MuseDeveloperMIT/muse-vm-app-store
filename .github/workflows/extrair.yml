@@ -1,0 +1,17 @@
+name: Extrair pacote
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  extrair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o loja-vm-github.zip
+          rm loja-vm-github.zip .github/workflows/extrair.yml
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add -A
+          git commit -m "Publicar Loja de Apps da VM"
+          git push
